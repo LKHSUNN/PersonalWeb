@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李可 | 个人简历</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              tech: {
+                50: "#eef6ff",
+                100: "#d7eaff",
+                500: "#2f80ed",
+                600: "#1f6fd7",
+                700: "#1a5eb5",
+              },
+              slatepro: {
+                50: "#f8fafc",
+                100: "#f1f5f9",
+                200: "#e2e8f0",
+                700: "#334155",
+                800: "#1e293b",
+                900: "#0f172a",
+              },
+            },
+            fontFamily: {
+              sans: ["IBM Plex Sans", "PingFang SC", "Microsoft YaHei", "sans-serif"],
+              display: ["Space Grotesk", "IBM Plex Sans", "PingFang SC", "sans-serif"],
+            },
+            boxShadow: {
+              panel: "0 12px 36px rgba(15, 23, 42, 0.08)",
+              soft: "0 6px 20px rgba(47, 128, 237, 0.15)",
+            },
+            keyframes: {
+              fadeUp: {
+                "0%": { opacity: 0, transform: "translateY(12px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              fadeUp: "fadeUp 0.7s ease-out forwards",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      .link-pro {
+        position: relative;
+        color: #1f6fd7;
+        transition: color 0.2s ease;
+      }
+
+      .link-pro::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, #2f80ed, #6db4ff);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.2s ease;
+      }
+
+      .link-pro:hover {
+        color: #1a5eb5;
+      }
+
+      .link-pro:hover::after {
+        transform: scaleX(1);
+      }
+
+      .timeline-dot::before {
+        content: "";
+        position: absolute;
+        left: -1.95rem;
+        top: 0.6rem;
+        width: 0.72rem;
+        height: 0.72rem;
+        border-radius: 999px;
+        background: #2f80ed;
+        box-shadow: 0 0 0 4px #eef6ff;
+      }
+
+      @keyframes fadeUp {
+        0% {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .stagger > * {
+        opacity: 0;
+        animation: fadeUp 0.7s ease-out forwards;
+      }
+
+      .stagger > *:nth-child(1) {
+        animation-delay: 0.08s;
+      }
+
+      .stagger > *:nth-child(2) {
+        animation-delay: 0.16s;
+      }
+
+      .stagger > *:nth-child(3) {
+        animation-delay: 0.24s;
+      }
+
+      .stagger > *:nth-child(4) {
+        animation-delay: 0.32s;
+      }
+
+      .stagger > *:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+
+      .stagger > *:nth-child(6) {
+        animation-delay: 0.48s;
+      }
+
+      .stagger > *:nth-child(7) {
+        animation-delay: 0.56s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stagger > * {
+          opacity: 1;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-slatepro-50 via-white to-tech-50 text-slatepro-900">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -left-20 top-24 h-72 w-72 rounded-full bg-tech-100/70 blur-3xl"></div>
+      <div class="absolute right-0 top-1/3 h-80 w-80 rounded-full bg-sky-100/70 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-cyan-100/60 blur-3xl"></div>
+    </div>
+
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <div class="mb-4 flex justify-end">
+        <button
+          id="langToggle"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full border border-tech-200 bg-white/90 px-4 py-2 text-xs font-semibold tracking-wide text-tech-700 shadow-sm transition hover:border-tech-500 hover:text-tech-600"
+          aria-label="切换语言"
+        >
+          <i class="fa-solid fa-language"></i>
+          <span id="langToggleText">EN</span>
+        </button>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
+        <aside class="stagger lg:sticky lg:top-6 lg:self-start">
+          <section class="rounded-3xl border border-slatepro-200/90 bg-white/90 p-6 shadow-panel backdrop-blur-md">
+            <div class="mb-6 flex items-center gap-4">
+              <img
+                src="images/Avatar.JPG"
+                alt="李可证件照"
+                class="h-24 w-24 rounded-2xl border border-slatepro-200 object-cover shadow-soft"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div
+                class="hidden h-24 w-24 items-center justify-center rounded-2xl border border-dashed border-slatepro-300 bg-slatepro-50 text-sm text-slatepro-500"
+                data-i18n="photo_placeholder"
+              >
+                照片占位
+              </div>
+              <div>
+                <h1 class="font-display text-2xl font-bold tracking-tight text-slatepro-900" data-i18n="name">李可</h1>
+                <p class="mt-1 text-sm font-medium text-tech-600" data-i18n="target_role">AI产品 / 数据分析</p>
+              </div>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slatepro-700">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-envelope mt-0.5 text-tech-500"></i>
+                <a class="link-pro" href="mailto:lk15634919189@gmail.com">lk15634919189@gmail.com</a>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot mt-0.5 text-tech-500"></i>
+                <span data-i18n="location">上海</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-brands fa-github mt-0.5 text-tech-500"></i>
+                <a
+                  class="link-pro"
+                  href="https://github.com/LKHSUNN"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  github.com/LKHSUNN
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="mt-6 rounded-3xl border border-slatepro-200/90 bg-white/90 p-6 shadow-panel backdrop-blur-md">
+            <h2 class="mb-4 font-display text-lg font-semibold text-slatepro-900">
+              <i class="fa-solid fa-screwdriver-wrench mr-2 text-tech-500"></i><span data-i18n="skills_title">技能专长</span>
+            </h2>
+            <div class="space-y-4 text-sm leading-relaxed text-slatepro-700">
+              <div data-i18n="skills_professional">
+                <p class="font-semibold text-slatepro-900">专业技能：</p>
+                <ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500">
+                  <li>精通 Python (Numpy/Pandas/Matplotlib)、SQL</li>
+                  <li>熟练使用 SPSS/PowerBI 进行数据分析与可视化</li>
+                  <li>拥有 Oracle MySQL Database Administrator 证书、NVIDIA 深度学习证书</li>
+                </ul>
+              </div>
+              <div data-i18n="skills_ai">
+                <p class="font-semibold text-slatepro-900">AI技能：</p>
+                <ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500">
+                  <li>熟练使用 ChatGPT/Gemini/Claude 等大语言模型</li>
+                  <li>Claude Code/Codex 等编程工具</li>
+                  <li>n8n/Coze 等 Agent 搭建</li>
+                </ul>
+              </div>
+              <div data-i18n="skills_office">
+                <p class="font-semibold text-slatepro-900">办公技能：</p>
+                <ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500">
+                  <li>熟练掌握 Axure/Excel/Word/PowerPoint/Xmind/Canva/Ps/Pr</li>
+                </ul>
+              </div>
+              <div data-i18n="skills_language">
+                <p class="font-semibold text-slatepro-900">语言技能：</p>
+                <ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500">
+                  <li>CET6 (500+)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <section class="stagger space-y-6 lg:col-span-2">
+          <article class="rounded-3xl border border-slatepro-200/90 bg-white/90 p-6 shadow-panel backdrop-blur-md sm:p-7">
+            <h2 class="mb-5 font-display text-xl font-bold tracking-tight text-slatepro-900">
+              <i class="fa-solid fa-graduation-cap mr-2 text-tech-500"></i><span data-i18n="education_title">教育经历</span>
+            </h2>
+            <div class="space-y-5">
+              <div class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <h3 class="text-base font-semibold text-slatepro-900" data-i18n="edu1_major">数据科学与大数据技术（本科）</h3>
+                  <p class="text-sm text-slatepro-600">2023.09 - 2027.06</p>
+                </div>
+                <p class="mt-2 text-sm text-slatepro-700">
+                  <a
+                    id="edu1_school"
+                    class="link-pro"
+                    href="https://www.sandau.edu.cn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >上海杉达学院</a
+                  >
+                  <span data-i18n="edu1_gpa">| GPA 3.97/4，排名 1/144</span>
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <h3 class="text-base font-semibold text-slatepro-900" data-i18n="edu2_major">金融学（辅修）</h3>
+                  <p class="text-sm text-slatepro-600">2024.09 - 2026.03</p>
+                </div>
+                <p class="mt-2 text-sm text-slatepro-700">
+                  <a
+                    id="edu2_school"
+                    class="link-pro"
+                    href="https://www.fudan.edu.cn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >复旦大学</a
+                  >
+                  <span data-i18n="edu2_gpa">| GPA 3.9/4</span>
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                  <h3 class="text-base font-semibold text-slatepro-900" data-i18n="edu3_major">资讯工程学系（交换）</h3>
+                  <p class="text-sm text-slatepro-600">2025.09 - 2025.12</p>
+                </div>
+                <p class="mt-2 text-sm text-slatepro-700">
+                  <a
+                    id="edu3_school"
+                    class="link-pro"
+                    href="https://www.ncu.edu.tw/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >台湾中央大学</a
+                  >
+                  <span data-i18n="edu3_gpa">| 均分 90+</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-slatepro-200/90 bg-white/90 p-6 shadow-panel backdrop-blur-md sm:p-7">
+            <h2 class="mb-5 font-display text-xl font-bold tracking-tight text-slatepro-900">
+              <i class="fa-solid fa-briefcase mr-2 text-tech-500"></i><span data-i18n="internship_title">实习经历</span>
+            </h2>
+            <div class="relative ml-8 space-y-6 border-l border-tech-200 pl-6">
+              <div class="timeline-dot relative">
+                <div class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                  <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                    <h3 class="text-base font-semibold text-slatepro-900" data-i18n="intern1_title">AI产品运营 | 众安在线财产保险股份有限公司</h3>
+                    <p class="text-sm text-slatepro-600">2026.01 - 2026.04</p>
+                  </div>
+                  <p class="mt-1 text-sm text-slatepro-700">
+                    <span data-i18n="website_label">官网：</span>
+                    <a
+                      class="link-pro"
+                      href="https://www.zhongan.tech/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >www.zhongan.tech</a
+                    >
+                  </p>
+                  <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slatepro-700 marker:text-tech-500">
+                    <li data-i18n="intern1_b1">产品配置与用户路径设计：负责 3 条业务线的 AI 外呼产品话术设计与配置，基于 TTS 技术生成 300+ 条业务语音。</li>
+                    <li data-i18n="intern1_b2">策略巡检与转化优化：分析 3000+ 通话录音，优化产品逻辑，使有效沟通率提升 12%，高意向用户占比提升 10%。</li>
+                    <li data-i18n="intern1_b3">数据分析与运营复盘：使用 SQL 与 Excel 分析 8 万+条数据，构建指标体系，并用 Python Matplotlib 绘制图表。</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-dot relative">
+                <div class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                  <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                    <h3 class="text-base font-semibold text-slatepro-900" data-i18n="intern2_title">AI 实习工程师 | 宁波云锦微智能科技有限公司</h3>
+                    <p class="text-sm text-slatepro-600">2025.07 - 2025.09</p>
+                  </div>
+                  <p class="mt-1 text-sm text-slatepro-700">
+                    <span data-i18n="website_label">官网：</span>
+                    <a
+                      class="link-pro"
+                      href="https://www.viitrix.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >www.viitrix.com</a
+                    >
+                  </p>
+                  <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slatepro-700 marker:text-tech-500">
+                    <li data-i18n="intern2_b1">脚本与逻辑开发：基于 Flask 搭建后端接口，设计字典结构对人员行为跨帧追踪，自动输出任务告警。</li>
+                    <li data-i18n="intern2_b2">产品落地赋能：协助完成边缘计算 AI 产品部署，保障实时检测性能。</li>
+                    <li data-i18n="intern2_b3">RAG 知识库支撑：完成 200+ 份资料转换清洗，导入 RAG 知识库。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-slatepro-200/90 bg-white/90 p-6 shadow-panel backdrop-blur-md sm:p-7">
+            <h2 class="mb-5 font-display text-xl font-bold tracking-tight text-slatepro-900">
+              <i class="fa-solid fa-award mr-2 text-tech-500"></i><span data-i18n="awards_projects_title">获奖与项目经历</span>
+            </h2>
+
+            <div class="space-y-5 text-sm leading-relaxed text-slatepro-700">
+              <div>
+                <h3 class="mb-2 text-base font-semibold text-slatepro-900" data-i18n="awards_title">获奖经历</h3>
+                <div data-i18n="awards_text">
+                  <ul class="space-y-3">
+                    <li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">连续两年国家奖学金、校长奖学金</li>
+                    <li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">上海市节能减排大赛科技类二等奖、上海市级双创立项</li>
+                    <li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">华为 ICT 校内赛三等奖等</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="mb-2 text-base font-semibold text-slatepro-900" data-i18n="projects_title">项目经历</h3>
+                <ul class="space-y-3">
+                  <li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                    <p class="font-medium text-slatepro-900" data-i18n="project1_title">智慧电网可视化系统（队长，2025.02 - 2025.05）</p>
+                    <p class="mt-1" data-i18n="project1_desc">
+                      基于 Vue.js 和 ECharts 构建数据可视化平台，接入 Deepseek API 分析数据并提供节能建议。
+                    </p>
+                  </li>
+                  <li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                    <p class="font-medium text-slatepro-900" data-i18n="project2_title">上海交通大学“数字基因”具身智能项目（志愿者，2025.09 - 2025.11）</p>
+                    <p class="mt-1" data-i18n="project2_desc">编写三维物体过程生成的 Python 脚本。</p>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="mb-2 text-base font-semibold text-slatepro-900" data-i18n="practice_title">实践经历</h3>
+                <ul class="space-y-3" data-i18n="practice_text">
+                  <li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">
+                    <p class="font-medium text-slatepro-900">联合国开发计划署乡村支教活动（2024.08 - 2024.09）</p>
+                    <p class="mt-1">制定可持续发展教学方案，为 120 余名学生提供 SDG 课程。</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+    <script>
+      (function () {
+        const i18n = {
+          zh: {
+            title: "李可 | 个人简历",
+            toggle: "EN",
+            toggleAria: "切换到英文",
+            photo_placeholder: "照片占位",
+            name: "李可",
+            target_role: "AI产品 / 数据分析",
+            location: "上海",
+            skills_title: "技能专长",
+            skills_professional:
+              '<p class="font-semibold text-slatepro-900">专业技能：</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>精通 Python (Numpy/Pandas/Matplotlib)、SQL</li><li>熟练使用 SPSS/PowerBI 进行数据分析与可视化</li><li>拥有 Oracle MySQL Database Administrator 证书、NVIDIA 深度学习证书</li></ul>',
+            skills_ai:
+              '<p class="font-semibold text-slatepro-900">AI技能：</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>熟练使用 ChatGPT/Gemini/Claude 等大语言模型</li><li>Claude Code/Codex 等编程工具</li><li>n8n/Coze 等 Agent 搭建</li></ul>',
+            skills_office:
+              '<p class="font-semibold text-slatepro-900">办公技能：</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>熟练掌握 Axure/Excel/Word/PowerPoint/Xmind/Canva/Ps/Pr</li></ul>',
+            skills_language:
+              '<p class="font-semibold text-slatepro-900">语言技能：</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>CET6 (500+)</li></ul>',
+            education_title: "教育经历",
+            edu1_major: "数据科学与大数据技术（本科）",
+            edu1_school: "上海杉达学院",
+            edu1_gpa: "| GPA 3.97/4，排名 1/144",
+            edu2_major: "金融学（辅修）",
+            edu2_school: "复旦大学",
+            edu2_gpa: "| GPA 3.9/4",
+            edu3_major: "资讯工程学系（交换）",
+            edu3_school: "台湾中央大学",
+            edu3_gpa: "| 均分 90+",
+            internship_title: "实习经历",
+            intern1_title: "AI产品运营 | 众安在线财产保险股份有限公司",
+            website_label: "官网：",
+            intern1_b1:
+              "产品配置与用户路径设计：负责 3 条业务线的 AI 外呼产品话术设计与配置，基于 TTS 技术生成 300+ 条业务语音。",
+            intern1_b2:
+              "策略巡检与转化优化：分析 3000+ 通话录音，优化产品逻辑，使有效沟通率提升 12%，高意向用户占比提升 10%。",
+            intern1_b3:
+              "数据分析与运营复盘：使用 SQL 与 Excel 分析 8 万+条数据，构建指标体系，并用 Python Matplotlib 绘制图表。",
+            intern2_title: "AI 实习工程师 | 宁波云锦微智能科技有限公司",
+            intern2_b1:
+              "脚本与逻辑开发：基于 Flask 搭建后端接口，设计字典结构对人员行为跨帧追踪，自动输出任务告警。",
+            intern2_b2: "产品落地赋能：协助完成边缘计算 AI 产品部署，保障实时检测性能。",
+            intern2_b3: "RAG 知识库支撑：完成 200+ 份资料转换清洗，导入 RAG 知识库。",
+            awards_projects_title: "获奖与项目经历",
+            awards_title: "获奖经历",
+            awards_text:
+              '<ul class="space-y-3"><li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">连续两年国家奖学金、校长奖学金</li><li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">上海市节能减排大赛科技类二等奖、上海市级双创立项</li><li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">华为 ICT 校内赛三等奖等</li></ul>',
+            projects_title: "项目经历",
+            project1_title: "智慧电网可视化系统（队长，2025.02 - 2025.05）",
+            project1_desc:
+              "基于 Vue.js 和 ECharts 构建数据可视化平台，接入 Deepseek API 分析数据并提供节能建议。",
+            project2_title: "上海交通大学“数字基因”具身智能项目（志愿者，2025.09 - 2025.11）",
+            project2_desc: "编写三维物体过程生成的 Python 脚本。",
+            practice_title: "实践经历",
+            practice_text:
+              '<li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4"><p class="font-medium text-slatepro-900">联合国开发计划署乡村支教活动（2024.08 - 2024.09）</p><p class="mt-1">制定可持续发展教学方案，为 120 余名学生提供 SDG 课程。</p></li>',
+          },
+          en: {
+            title: "Ke Li | Resume",
+            toggle: "中",
+            toggleAria: "Switch to Chinese",
+            photo_placeholder: "Photo Placeholder",
+            name: "Ke Li",
+            target_role: "AI Product / Data Analysis",
+            location: "Shanghai",
+            skills_title: "Skills",
+            skills_professional:
+              '<p class="font-semibold text-slatepro-900">Professional:</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>Proficient in Python (Numpy/Pandas/Matplotlib) and SQL</li><li>Skilled in SPSS/PowerBI for data analysis and visualization</li><li>Certified in Oracle MySQL Database Administrator and NVIDIA Deep Learning</li></ul>',
+            skills_ai:
+              '<p class="font-semibold text-slatepro-900">AI:</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>Experienced with ChatGPT/Gemini/Claude LLM tools</li><li>Skilled with Claude Code/Codex programming assistants</li><li>Hands-on with n8n/Coze agent workflows</li></ul>',
+            skills_office:
+              '<p class="font-semibold text-slatepro-900">Productivity:</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>Proficient in Axure/Excel/Word/PowerPoint/Xmind/Canva/Ps/Pr</li></ul>',
+            skills_language:
+              '<p class="font-semibold text-slatepro-900">Language:</p><ul class="mt-1 list-disc space-y-1 pl-5 marker:text-tech-500"><li>CET-6 (500+)</li></ul>',
+            education_title: "Education",
+            edu1_major: "Data Science and Big Data Technology (B.Eng.)",
+            edu1_school: "Shanghai Sanda University",
+            edu1_gpa: "| GPA 3.97/4, Rank 1/144",
+            edu2_major: "Finance (Minor)",
+            edu2_school: "Fudan University",
+            edu2_gpa: "| GPA 3.9/4",
+            edu3_major: "Department of Information Engineering (Exchange)",
+            edu3_school: "National Central University (Taiwan)",
+            edu3_gpa: "| Average Score 90+",
+            internship_title: "Internships",
+            intern1_title: "AI Product Operations | Zhongan Information Technology (Shenzhen) Co., Ltd.",
+            website_label: "Website:",
+            intern1_b1:
+              "Product configuration and user flow design: Led script design and configuration for AI outbound calls across 3 business lines, generating 300+ TTS voice assets.",
+            intern1_b2:
+              "Strategy inspection and conversion optimization: Analyzed 3,000+ call recordings and optimized product logic, improving effective communication rate by 12% and high-intent user share by 10%.",
+            intern1_b3:
+              "Data analysis and operation review: Analyzed 80,000+ records with SQL and Excel, built KPI metrics, and visualized outcomes with Python Matplotlib.",
+            intern2_title: "AI Engineering Intern | VIITRIX",
+            intern2_b1:
+              "Script and logic development: Built backend APIs with Flask and designed dictionary-based cross-frame behavior tracking for automatic alert output.",
+            intern2_b2:
+              "Product deployment enablement: Assisted edge AI product rollout to ensure real-time detection performance.",
+            intern2_b3:
+              "RAG knowledge-base support: Converted and cleaned 200+ documents for RAG knowledge-base ingestion.",
+            awards_projects_title: "Awards & Projects",
+            awards_title: "Awards",
+            awards_text:
+              '<ul class="space-y-3"><li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">National Scholarship (two consecutive years) and Principal Scholarship</li><li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">Shanghai Energy-Saving & Emission-Reduction Competition: 2nd Prize (Tech Category), plus Shanghai Innovation & Entrepreneurship Project</li><li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4">Huawei ICT Campus Competition: 3rd Prize, etc.</li></ul>',
+            projects_title: "Projects",
+            project1_title: "Smart Grid Visualization System (Team Lead, 2025.02 - 2025.05)",
+            project1_desc:
+              "Built a data visualization platform with Vue.js and ECharts; integrated Deepseek API for analytics and energy-saving recommendations.",
+            project2_title:
+              'SJTU "Digital Gene" Embodied Intelligence Project (Volunteer, 2025.09 - 2025.11)',
+            project2_desc: "Developed Python scripts for procedural generation of 3D objects.",
+            practice_title: "Practice",
+            practice_text:
+              '<li class="rounded-2xl border border-slatepro-200 bg-slatepro-50/70 p-4"><p class="font-medium text-slatepro-900">UNDP Rural Teaching Program (2024.08 - 2024.09)</p><p class="mt-1">Designed sustainable development lesson plans and delivered SDG courses to 120+ students.</p></li>',
+          },
+        };
+
+        const langButton = document.getElementById("langToggle");
+        const langButtonText = document.getElementById("langToggleText");
+        const schoolLinks = {
+          edu1_school: document.getElementById("edu1_school"),
+          edu2_school: document.getElementById("edu2_school"),
+          edu3_school: document.getElementById("edu3_school"),
+        };
+
+        function applyLanguage(lang) {
+          const dict = i18n[lang];
+          document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+          document.title = dict.title;
+          langButtonText.textContent = dict.toggle;
+          langButton.setAttribute("aria-label", dict.toggleAria);
+
+          document.querySelectorAll("[data-i18n]").forEach((node) => {
+            const key = node.getAttribute("data-i18n");
+            if (dict[key]) {
+              node.innerHTML = dict[key];
+            }
+          });
+
+          Object.keys(schoolLinks).forEach((key) => {
+            if (schoolLinks[key] && dict[key]) {
+              schoolLinks[key].textContent = dict[key];
+            }
+          });
+        }
+
+        let currentLang = "zh";
+        langButton.addEventListener("click", () => {
+          currentLang = currentLang === "zh" ? "en" : "zh";
+          applyLanguage(currentLang);
+        });
+
+        applyLanguage(currentLang);
+      })();
+    </script>
+  </body>
+</html>
